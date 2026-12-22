@@ -3,8 +3,10 @@ name: Build ZMK Firmware
 on:
   push:
     branches:
-      - master
-      - sofle_hybrid_rgb_rev5
+      - Mighty-Anvil
+    paths-ignore:
+      - "docs/**"
+      - "keymap-drawer/**"
   workflow_dispatch:
 
 permissions:
