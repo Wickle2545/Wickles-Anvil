@@ -21,10 +21,10 @@
 
         base_layer {
             display-name = "Base";
-            // Base: Typing layer. Big thumbs: left -> Lower, right -> Raise.
+            // Base. Big thumbs: left -> Lower, right -> Raise.
             bindings = <
             &kp ESC         &kp N1          &kp N2          &kp N3          &kp N4          &kp N5             &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &studio_unlock
-            &kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T              &kp Y           &kp U           &kp I           &kp O           &kp P           &trans
+            &kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T              &kp Y           &kp U           &kp I           &kp O           &kp P           &kp LG(L)
             &trans          &kp A           &kp S           &kp D           &kp F           &kp G              &kp H           &kp J           &kp K           &kp L           &kp SEMI        &kp SQT
             &kp LSHFT       &kp Z           &kp X           &kp C           &kp V           &kp B              &kp N           &kp M           &kp COMMA       &kp DOT         &kp FSLH        &kp RSHFT
             &kp DEL         &kp LALT        &kp LGUI        &kp LCTRL       &kp SPACE       &to LOWER       &to RAISE       &kp RET         &trans          &kp HOME        &kp END         &kp BSPC
@@ -33,7 +33,7 @@
 
         lower_layer {
             display-name = "Lower";
-            // Lower: Numpad, WASD arrows, F-keys and the symbols not on Base. Big thumbs: left -> Base, right -> Raise.
+            // Lower. Big thumbs: left -> Base, right -> Raise.
             bindings = <
             &kp F1          &kp F2          &kp F3          &kp F4          &kp F5          &kp F6             &kp F7          &kp F8          &kp F9          &kp F10         &kp F11         &kp F12
             &trans          &kp HOME        &kp UP          &kp END         &kp PG_UP       &kp LBRC           &trans          &kp N7          &kp N8          &kp N9          &kp MINUS       &kp EQUAL
@@ -45,7 +45,7 @@
 
         raise_layer {
             display-name = "Raise";
-            // Raise: Bluetooth, media, editing, arrows and bootloader. Big thumbs: left -> Lower, right -> Base.
+            // Raise. Big thumbs: left -> Lower, right -> Base.
             bindings = <
             &bt BT_CLR      &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4       &kp C_MUTE      &kp C_VOL_DN    &kp C_VOL_UP    &kp C_PREV      &kp C_PP        &kp C_NEXT
             &trans          &kp INS         &kp PSCRN       &kp K_APP       &trans          &trans             &kp PG_UP       &trans          &kp UP          &trans          &trans          &trans
