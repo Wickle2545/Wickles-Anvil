@@ -350,9 +350,9 @@ async function builds(){
   clearTimeout(pollT);
   try{
     const r=await gh('/actions/runs?branch='+encodeURIComponent(CFG.branch)+'&per_page=10');
-    const run=(r.workflow_runs||[]).find(w=>/build/i.test(w.name)&&!/draw/i.test(w.name));
+    const run=(r.workflow_runs||[]).find(w=>/(^|\/)build\.ya?ml$/.test(w.path||'')||/zmk firmware/i.test(w.name));
     const a=$('build');
-    if(!run){a.className='chip2';$('buildtxt').textContent='No builds yet';a.href='https://github.com/'+CFG.owner+'/'+CFG.repo+'/actions';return}
+    if(!run){a.className='chip2';$('buildtxt').textContent='No firmware builds yet';a.href='https://github.com/'+CFG.owner+'/'+CFG.repo+'/actions';return}
     a.href=run.html_url;
     const when=new Date(run.created_at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     if(run.status!=='completed'){a.className='chip2 run';$('buildtxt').textContent='Build running · '+when;pollT=setTimeout(builds,15000)}
@@ -363,7 +363,7 @@ async function builds(){
 async function runBuild(){
   if(!TOK){$('setbox').open=true;st('Add an access token in GitHub settings first.','dirty');return}
   try{
-    const w=await gh('/actions/workflows');const wf=(w.workflows||[]).find(x=>/build/i.test(x.name)&&!/draw/i.test(x.name));
+    const w=await gh('/actions/workflows');const wf=(w.workflows||[]).find(x=>/(^|\/)build\.ya?ml$/.test(x.path||'')||/zmk firmware/i.test(x.name));
     if(!wf)throw new Error('no build workflow found');
     await gh('/actions/workflows/'+wf.id+'/dispatches',{method:'POST',body:JSON.stringify({ref:CFG.branch})});
     st('Build requested.');setTimeout(builds,5000);
